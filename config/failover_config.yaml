@@ -1,0 +1,33 @@
+# Failover Recovery Configuration
+# ================================
+# Configuration for the DolphinScheduler Workflow Failover Recovery system.
+# All durations are in seconds unless otherwise noted.
+
+cluster:
+  # Local master node identity
+  local_master_address: "192.168.1.1:5678"
+
+  # Registry connection settings
+  registry:
+    # Interval between heartbeat checks (seconds)
+    heartbeat_interval: 5.0
+    # Time after which a missing heartbeat triggers failure detection (seconds)
+    heartbeat_timeout: 15.0
+
+failover:
+  # Maximum age of failover markers before cleanup (days)
+  marker_retention_days: 7
+  # Whether to run global failover on master startup
+  global_failover_on_startup: true
+
+alerts:
+  # Enable alert notifications for failover events
+  enabled: true
+  # Alert callback type: 'log' (default) or 'webhook'
+  type: "log"
+  # Webhook URL (only used if type is 'webhook')
+  webhook_url: ""
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
